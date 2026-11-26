@@ -1710,6 +1710,7 @@
   <!-- ==========================================================================
        LÓGICA JAVASCRIPT (SUPABASE)
        ========================================================================== -->
+  <script src="tasa-bcv-cliente.js"></script>
   <script>
     // Conexión a Supabase
     const SUPABASE_URL = 'https://lzqdhdvkwiinocmrrwjn.supabase.co';
@@ -1772,24 +1773,6 @@
 
     // =========================================================================
     // SERVICIO: TASA OFICIAL BCV (misma lógica que e-commerce)
-    // El servidor Node ofrece /api/bcv. En Pages se usa el JSON del mismo sitio.
-    // =========================================================================
-    async function pedirTasaEnVivo() {
-      for (const url of ['api/bcv', 'tasas/dolar.json']) {
-        try {
-          const r = await fetch(url, { cache: 'no-store' });
-          if (!r.ok) continue;
-          const d = await r.json();
-          if (['BCV', 'oficial'].includes(d.fuente) &&
-              Number.isFinite(d.rate) && d.rate > 0 &&
-              /^\d{4}-\d{2}-\d{2}$/.test(d.fechaValor)) {
-            return { rate: d.rate, fechaValor: d.fechaValor };
-          }
-        } catch { /* probar la siguiente fuente */ }
-      }
-      throw new Error('No se pudo leer la tasa oficial del BCV');
-    }
-
     async function obtenerTasaBCV() {
       // 1. Mostrar de inmediato la última tasa conocida en caché
       const cached = leerStorage('mana_bcv_rate', null);

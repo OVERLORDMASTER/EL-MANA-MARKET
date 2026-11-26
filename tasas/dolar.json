@@ -4,13 +4,13 @@
   "nombre": "Dólar",
   "compra": null,
   "venta": null,
-  "promedio": 919.8227,
-  "rate": 919.8227,
-  "fechaActualizacion": "2026-11-24T00:00:00-04:00",
-  "fechaValor": "2026-11-24",
-  "fechaValorTexto": "Martes, 24 Noviembre 2026",
-  "consultado": "2026-11-20T23:13:01-04:00",
+  "promedio": 922.5637,
+  "rate": 922.5637,
+  "fechaActualizacion": "2026-11-25T00:00:00-04:00",
+  "fechaValor": "2026-11-25",
+  "fechaValorTexto": "Miércoles, 25 Noviembre 2026",
+  "consultado": "2026-11-25T23:37:14-04:00",
   "tasas": {
-    "USD": 919.8227
+    "USD": 922.5637
   }
 }
